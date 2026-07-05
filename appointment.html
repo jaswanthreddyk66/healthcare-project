@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment - Modern Hospital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">🏥 Modern Hospital</div>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="appointment.html">Appointment</a></li>
+                <li><a href="contact.html">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <section class="appointment">
+
+        <h1>Book an Appointment</h1>
+
+        <form id="appointmentForm">
+
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter phone number" required>
+
+            <label>Age</label>
+            <input type="number" placeholder="Enter age" required>
+
+            <label>Gender</label>
+
+            <select required>
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label>Have you visited our hospital before?</label>
+
+            <div class="radio-group">
+
+                <label>
+                    <input type="radio" name="visit" value="yes" onclick="showDays()" required>
+                    Yes
+                </label>
+
+                <label>
+                    <input type="radio" name="visit" value="no" onclick="hideDays()">
+                    No
+                </label>
+
+            </div>
+
+            <div id="daysBox" style="display:none;">
+
+                <label>How many days ago did you visit?</label>
+
+                <input type="number" placeholder="Enter number of days">
+
+            </div>
+
+            <label>What is your health problem?</label>
+
+            <textarea rows="5" placeholder="Describe your problem..." required></textarea>
+
+            <button type="submit">Book Appointment</button>
+
+        </form>
+
+        <!-- Success Message -->
+
+        <div id="successMessage" style="display:none; margin-top:30px; text-align:center;">
+
+            <h2 style="color:green; font-weight:bold;">
+                ✅ Thank You! Your Appointment Has Been Booked Successfully.
+            </h2>
+
+            <p style="font-size:18px; margin-top:15px;">
+                Our hospital staff will contact you shortly to confirm your appointment.
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <h3>🏥 Modern Hospital</h3>
+
+        <p>Quality Healthcare for Everyone</p>
+
+    </footer>
+
+    <script>
+
+        function showDays() {
+            document.getElementById("daysBox").style.display = "block";
+        }
+
+        function hideDays() {
+            document.getElementById("daysBox").style.display = "none";
+        }
+
+        document.getElementById("appointmentForm").addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            document.getElementById("appointmentForm").style.display = "none";
+
+            document.getElementById("successMessage").style.display = "block";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
